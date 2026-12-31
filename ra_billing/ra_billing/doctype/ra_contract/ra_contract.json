@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:site_project",
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "site_project",
+  "package_code",
+  "work_name",
+  "client",
+  "contractor",
+  "loa",
+  "start_date",
+  "original_end",
+  "extended_end",
+  "excess_rule",
+  "road_deduction",
+  "untested_limit",
+  "road_sheets",
+  "include_provisional",
+  "deductions",
+  "towns",
+  "links"
+ ],
+ "fields": [
+  {
+   "fieldname": "site_project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "options": "Site Project",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "package_code",
+   "label": "Package code",
+   "fieldtype": "Data",
+   "unique": 1,
+   "read_only": 1,
+   "description": "Made from the name of the project"
+  },
+  {
+   "fieldname": "work_name",
+   "label": "Name of work",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "client",
+   "label": "Client",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contractor",
+   "label": "Contractor",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "loa",
+   "label": "LOA number and date",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "start_date",
+   "label": "Commencement",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "original_end",
+   "label": "Original completion",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "extended_end",
+   "label": "Extended completion",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "excess_rule",
+   "label": "When quantity goes above approved",
+   "fieldtype": "Select",
+   "options": "Hold\nBlock",
+   "reqd": 1,
+   "default": "Hold"
+  },
+  {
+   "fieldname": "road_deduction",
+   "label": "Road thickness deducted from refilling (m)",
+   "fieldtype": "Float",
+   "default": "0.4",
+   "precision": "4"
+  },
+  {
+   "fieldname": "untested_limit",
+   "label": "Untested pipe limit (%)",
+   "fieldtype": "Percent",
+   "default": "20"
+  },
+  {
+   "fieldname": "road_sheets",
+   "label": "Road restoration JMR",
+   "fieldtype": "Select",
+   "options": "Separate\nCombined",
+   "default": "Separate"
+  },
+  {
+   "fieldname": "include_provisional",
+   "label": "Add provisional sums to new bills",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "deductions",
+   "label": "Default deductions",
+   "fieldtype": "Table",
+   "options": "RA Contract Deduction"
+  },
+  {
+   "fieldname": "towns",
+   "label": "Values and codes of the towns",
+   "fieldtype": "Table",
+   "options": "RA Contract Town"
+  },
+  {
+   "fieldname": "links",
+   "label": "Linked quantities",
+   "fieldtype": "Table",
+   "options": "RA Contract Link"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-31 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Contract",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "RA Admin"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Site Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Billing Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PMC Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PIU Approver"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Accounts"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "site_project,client",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "site_project",
+ "track_changes": 1,
+ "show_title_field_in_link": 0,
+ "description": "Billing details of a Site Project. RA Billing makes it by itself."
+}

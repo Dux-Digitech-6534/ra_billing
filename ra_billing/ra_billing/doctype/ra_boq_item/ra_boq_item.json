@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:item_code",
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "town",
+  "section_code",
+  "section",
+  "boq_no",
+  "item_name",
+  "description",
+  "uom",
+  "original_qty",
+  "rate",
+  "rate_slab",
+  "is_non_boq",
+  "base_item",
+  "royalty_rate",
+  "milestone_template",
+  "stages_assumed"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "label": "Item code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "town",
+   "label": "Town",
+   "fieldtype": "Link",
+   "options": "Town At Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_code",
+   "label": "Section code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "section",
+   "label": "Section",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "boq_no",
+   "label": "BOQ number",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_name",
+   "label": "Short description",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "length": 200
+  },
+  {
+   "fieldname": "description",
+   "label": "Specification",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "uom",
+   "label": "Unit",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "original_qty",
+   "label": "Original quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "rate",
+   "label": "Rate",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "rate_slab",
+   "label": "Rate slab",
+   "fieldtype": "Select",
+   "options": "Base\nUp to 10%\nBeyond 10%",
+   "default": "Base"
+  },
+  {
+   "fieldname": "is_non_boq",
+   "label": "Non-BOQ item",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "base_item",
+   "label": "Base item",
+   "fieldtype": "Link",
+   "options": "RA BOQ Item"
+  },
+  {
+   "fieldname": "royalty_rate",
+   "label": "Royalty per unit",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "milestone_template",
+   "label": "Payment stages",
+   "fieldtype": "Link",
+   "options": "RA Milestone Template",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stages_assumed",
+   "label": "Stages assumed",
+   "fieldtype": "Check"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-31 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA BOQ Item",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "RA Admin"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Site Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Billing Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PMC Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PIU Approver"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Accounts"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "boq_no,item_name,town",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_name",
+ "track_changes": 1,
+ "show_title_field_in_link": 1
+}

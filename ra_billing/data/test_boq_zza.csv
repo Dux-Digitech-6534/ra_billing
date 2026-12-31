@@ -1,0 +1,15 @@
+Item No,Description,Unit,Quantity,Rate,Amount
+A,Test works,,,,
+1,Dismantling of cement concrete pavement,Cum,100,815,81500.00
+2,Excavation in all kinds of soil,Cum,1000,135,135000.00
+3,Excavation in hard rock,Cum,100,545,54500.00
+4,Refilling of excavated earth,Cum,900,58,52200.00
+5,"110 mm dia HDPE pipe, 6 kg/sq.cm",m,500,412.6,206300.00
+6,"Sluice valve, 100 mm dia, PN 1.0",Nos,10,9650,96500.00
+7,"Overhead tank, 200 KL capacity",KL,200,7212.4,1442480.00
+8,Crusher run macadam,Cum,100,1165,116500.00
+9,Dry lean cement concrete,Cum,60,2885,173100.00
+10,Cement concrete pavement,Cum,100,5325,532500.00
+11,"Carriage of excavated material, up to 2000 m",Cum,500,97,48500.00
+B,Provisional Sums,,,,
+12,Statutory payments,LS,,100000,100000

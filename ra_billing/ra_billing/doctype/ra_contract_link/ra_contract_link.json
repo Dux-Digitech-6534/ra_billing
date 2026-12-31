@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "town",
+  "link_key",
+  "boq_item",
+  "do_not_bill"
+ ],
+ "fields": [
+  {
+   "fieldname": "town",
+   "label": "Town",
+   "fieldtype": "Link",
+   "options": "Town At Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "link_key",
+   "label": "Quantity from site data",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "boq_item",
+   "label": "BOQ item",
+   "fieldtype": "Link",
+   "options": "RA BOQ Item",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "do_not_bill",
+   "label": "Do not bill",
+   "fieldtype": "Check",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-31 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Contract Link",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

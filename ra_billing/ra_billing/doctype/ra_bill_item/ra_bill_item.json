@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "boq_item",
+  "stage_idx",
+  "stage_name",
+  "approved_qty",
+  "stage_rate",
+  "prev_qty",
+  "this_qty",
+  "cum_qty",
+  "prev_amount",
+  "this_amount",
+  "cum_amount",
+  "source",
+  "reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "boq_item",
+   "label": "BOQ item",
+   "fieldtype": "Link",
+   "options": "RA BOQ Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stage_idx",
+   "label": "Stage number",
+   "fieldtype": "Int",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stage_name",
+   "label": "Stage",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_qty",
+   "label": "Approved quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "stage_rate",
+   "label": "Stage rate",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "prev_qty",
+   "label": "Previous quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "this_qty",
+   "label": "This bill quantity",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "cum_qty",
+   "label": "Cumulative quantity",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "prev_amount",
+   "label": "Previous amount",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "this_amount",
+   "label": "This bill amount",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cum_amount",
+   "label": "Cumulative amount",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Select",
+   "options": "Measurement\nRecovery\nAdjustment\nImported",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Bill Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "town",
+  "measurement_date",
+  "boq_item",
+  "stage_idx",
+  "stage_name",
+  "length",
+  "breadth",
+  "height",
+  "qty",
+  "zone",
+  "from_node",
+  "to_node",
+  "mb_no",
+  "mb_page",
+  "photo",
+  "remark",
+  "upload",
+  "reject_reason",
+  "status",
+  "ra_bill",
+  "verified_by",
+  "verified_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "label": "Series",
+   "fieldtype": "Select",
+   "options": "JMR-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "default": "JMR-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "town",
+   "label": "Town",
+   "fieldtype": "Link",
+   "options": "Town At Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "measurement_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "boq_item",
+   "label": "BOQ item",
+   "fieldtype": "Link",
+   "options": "RA BOQ Item",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "stage_idx",
+   "label": "Stage number",
+   "fieldtype": "Int",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stage_name",
+   "label": "Stage",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "length",
+   "label": "Length",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "breadth",
+   "label": "Breadth",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "height",
+   "label": "Height or depth",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "qty",
+   "label": "Measured quantity",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "zone",
+   "label": "Zone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "from_node",
+   "label": "From node or chainage",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "to_node",
+   "label": "To node or chainage",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "mb_no",
+   "label": "MB number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "mb_page",
+   "label": "MB page",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "photo",
+   "label": "Site photo",
+   "fieldtype": "Attach Image"
+  },
+  {
+   "fieldname": "remark",
+   "label": "Remark",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "upload",
+   "label": "From upload",
+   "fieldtype": "Link",
+   "options": "RA Site Upload",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reject_reason",
+   "label": "Rejection reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Submitted\nVerified\nBilled\nRejected",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Submitted"
+  },
+  {
+   "fieldname": "ra_bill",
+   "label": "RA bill",
+   "fieldtype": "Link",
+   "options": "RA Bill",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "label": "Verified by",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_on",
+   "label": "Verified on",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-31 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Measurement",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "RA Admin"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Site Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Billing Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PMC Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PIU Approver"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Accounts"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

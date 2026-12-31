@@ -1,0 +1,4 @@
+[pre_model_sync]
+
+[post_model_sync]
+ra_billing.patches.shared_lists

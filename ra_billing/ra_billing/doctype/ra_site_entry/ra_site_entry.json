@@ -1,0 +1,386 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "town",
+  "entry_type",
+  "entry_date",
+  "zone",
+  "from_node",
+  "to_node",
+  "pipe_type",
+  "dia",
+  "length",
+  "soil_width",
+  "soil_depth",
+  "depth_basis",
+  "cc_length",
+  "cc_width",
+  "cc_depth",
+  "soft_length",
+  "soft_width",
+  "soft_depth",
+  "hard_length",
+  "hard_width",
+  "hard_depth",
+  "width",
+  "crm_thickness",
+  "dlc_thickness",
+  "pqc_thickness",
+  "paver_new",
+  "paver_removed",
+  "paver_relaid",
+  "ward",
+  "connection_no",
+  "mdpe_length",
+  "remark",
+  "upload",
+  "source_row",
+  "reject_reason",
+  "status",
+  "ra_bill",
+  "verified_by",
+  "verified_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "label": "Series",
+   "fieldtype": "Select",
+   "options": "SR-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "default": "SR-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "town",
+   "label": "Town",
+   "fieldtype": "Link",
+   "options": "Town At Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "entry_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": "Pipe laying\nPipe testing\nRoad restoration\nHouse connection",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "entry_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "zone",
+   "label": "Zone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "from_node",
+   "label": "From",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_node",
+   "label": "To",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pipe_type",
+   "label": "Pipe type",
+   "fieldtype": "Select",
+   "options": "\nHDPE\nDI\nPVC\nGI\nMS\nCI\nGRP\nRCC"
+  },
+  {
+   "fieldname": "dia",
+   "label": "Dia or saddle size (mm)",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "length",
+   "label": "Length (m)",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "soil_width",
+   "label": "Trench width (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "soil_depth",
+   "label": "Trench depth (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "depth_basis",
+   "label": "Soil depth given as",
+   "fieldtype": "Select",
+   "options": "Soil only\nTotal with CC",
+   "default": "Soil only"
+  },
+  {
+   "fieldname": "cc_length",
+   "label": "CC breaking length (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "cc_width",
+   "label": "CC breaking width (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "cc_depth",
+   "label": "CC breaking depth (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "soft_length",
+   "label": "Soft rock length (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "soft_width",
+   "label": "Soft rock width (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "soft_depth",
+   "label": "Soft rock depth (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "hard_length",
+   "label": "Hard rock length (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "hard_width",
+   "label": "Hard rock width (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "hard_depth",
+   "label": "Hard rock depth (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "width",
+   "label": "Road width (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "crm_thickness",
+   "label": "CRM thickness (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "dlc_thickness",
+   "label": "DLC thickness (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "pqc_thickness",
+   "label": "PQC thickness (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "paver_new",
+   "label": "New paver block (sqm)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "paver_removed",
+   "label": "Paver block removed (sqm)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "paver_relaid",
+   "label": "Old paver relaid (sqm)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "ward",
+   "label": "Ward",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "connection_no",
+   "label": "Connection number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "mdpe_length",
+   "label": "MDPE length (m)",
+   "fieldtype": "Float",
+   "precision": "4"
+  },
+  {
+   "fieldname": "remark",
+   "label": "Remark",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "upload",
+   "label": "From upload",
+   "fieldtype": "Link",
+   "options": "RA Site Upload",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_row",
+   "label": "Row in the file",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reject_reason",
+   "label": "Rejection reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Submitted\nVerified\nBilled\nRejected",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Submitted"
+  },
+  {
+   "fieldname": "ra_bill",
+   "label": "RA bill",
+   "fieldtype": "Link",
+   "options": "RA Bill",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "verified_by",
+   "label": "Checked by",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verified_on",
+   "label": "Checked on",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-31 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Site Entry",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "RA Admin"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Site Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Billing Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PMC Engineer"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA PIU Approver"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "role": "RA Accounts"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "town,from_node,to_node",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

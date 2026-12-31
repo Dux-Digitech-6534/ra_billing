@@ -1,0 +1,128 @@
+[
+ {
+  "template_name": "Pipe",
+  "rate_method": "round",
+  "stages": [
+   {
+    "stage_name": "Supply",
+    "percent": 60
+   },
+   {
+    "stage_name": "Supply of fittings",
+    "percent": 5
+   },
+   {
+    "stage_name": "Laying",
+    "percent": 15
+   },
+   {
+    "stage_name": "Testing",
+    "percent": 10
+   },
+   {
+    "stage_name": "Final commissioning",
+    "percent": 10
+   }
+  ]
+ },
+ {
+  "template_name": "Equipment",
+  "rate_method": "round",
+  "stages": [
+   {
+    "stage_name": "Supply",
+    "percent": 65
+   },
+   {
+    "stage_name": "Installation",
+    "percent": 15
+   },
+   {
+    "stage_name": "Testing",
+    "percent": 10
+   }
+  ]
+ },
+ {
+  "template_name": "Overhead Tank",
+  "rate_method": "exact",
+  "stages": [
+   {
+    "stage_name": "Design approval",
+    "percent": 5
+   },
+   {
+    "stage_name": "Foundation and staging to ground level",
+    "percent": 15
+   },
+   {
+    "stage_name": "Full staging casting",
+    "percent": 20
+   },
+   {
+    "stage_name": "Ring beam and bottom slab",
+    "percent": 10
+   },
+   {
+    "stage_name": "Container wall",
+    "percent": 15
+   },
+   {
+    "stage_name": "Top dome or slab",
+    "percent": 10
+   }
+  ]
+ },
+ {
+  "template_name": "Sump",
+  "rate_method": "exact",
+  "stages": [
+   {
+    "stage_name": "Design approval",
+    "percent": 5
+   },
+   {
+    "stage_name": "Excavation, raft and base slab",
+    "percent": 15
+   },
+   {
+    "stage_name": "Walls to roof level and top slab",
+    "percent": 25
+   }
+  ]
+ },
+ {
+  "template_name": "Boundary Wall",
+  "rate_method": "exact",
+  "stages": [
+   {
+    "stage_name": "Design approval",
+    "percent": 5
+   }
+  ]
+ },
+ {
+  "template_name": "Survey",
+  "rate_method": "round",
+  "stages": [
+   {
+    "stage_name": "On survey completion",
+    "percent": 70
+   },
+   {
+    "stage_name": "Release as per circular",
+    "percent": 15
+   }
+  ]
+ },
+ {
+  "template_name": "Full",
+  "rate_method": "round",
+  "stages": [
+   {
+    "stage_name": "Work done",
+    "percent": 100
+   }
+  ]
+ }
+]

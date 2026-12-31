@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "boq_item",
+  "stage_idx",
+  "stage_name",
+  "hold_before",
+  "measured_qty",
+  "billed_qty",
+  "hold_after",
+  "hold_amount",
+  "manual_qty",
+  "manual_reason",
+  "manual_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "boq_item",
+   "label": "BOQ item",
+   "fieldtype": "Link",
+   "options": "RA BOQ Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stage_idx",
+   "label": "Stage number",
+   "fieldtype": "Int",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stage_name",
+   "label": "Stage",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hold_before",
+   "label": "Hold up to previous bill",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "measured_qty",
+   "label": "Measured in this bill",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "billed_qty",
+   "label": "Billed in this bill",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "hold_after",
+   "label": "Hold till this bill",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "in_list_view": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "hold_amount",
+   "label": "Hold value",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manual_qty",
+   "label": "Held by a person",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "manual_reason",
+   "label": "Reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "manual_by",
+   "label": "Held by",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "RA Billing",
+ "name": "RA Bill Hold",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}
