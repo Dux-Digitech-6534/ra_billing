@@ -251,10 +251,10 @@ def import_project(data: dict | str):
 def save_boq_item(data: dict | str):
 	need("bill")
 	data = _obj(data)
-	name = data.get("name")
-	if not name:
-		need_admin(_("Only an RA admin can add a BOQ item"))
-	town = need_town(frappe.db.get_value("RA BOQ Item", name, "town") if name else data.get("town"))
+	if data.get("name"):
+		return _edit_item(data)
+	need_admin(_("Only an RA admin can add a BOQ item"))
+	town = need_town(data.get("town"))
 	B.lock_town(town)
 	template = _str(data.get("milestone_template")) or "Full"
 	if not frappe.db.exists("RA Milestone Template", template):
@@ -266,16 +266,89 @@ def save_boq_item(data: dict | str):
 		"original_qty": _num(data.get("original_qty"), "Quantity"), "rate": _num(data.get("rate"), "Rate"), "milestone_template": template,
 		"section": title, "section_code": boq.section_code(secs, title),
 	}
-	if name:
-		doc = frappe.get_doc("RA BOQ Item", name)
-		doc.update(values)
-		guard.save(doc)
-		B.rebuild_open([town])
-	else:
-		if values["original_qty"] <= 0:
-			frappe.throw(_("Enter a quantity above zero"))
-		doc = guard.insert(frappe.get_doc({"doctype": "RA BOQ Item", "item_code": boq.next_code(town), "town": town, "rate_slab": "Base", **values}))
+	if values["original_qty"] <= 0:
+		frappe.throw(_("Enter a quantity above zero"))
+	doc = guard.insert(frappe.get_doc({"doctype": "RA BOQ Item", "item_code": boq.next_code(town), "town": town, "rate_slab": "Base", **values}))
 	return _done(_project_of(town), item=doc.name)
+
+
+def _parts(town):
+	"""The four parts of the contract value: work items, provisional sums, O&M, asset replacement fund"""
+	work = sum(flt(i.original_qty) * flt(i.rate) for i in frappe.get_all("RA BOQ Item", filters={"town": town}, fields=["original_qty", "rate"], limit_page_length=0))
+	sums = sum(flt(p) for p in frappe.get_all("RA Provisional Sum", filters={"town": town}, pluck="provision", limit_page_length=0))
+	return work + sums + masters.parts_total(masters.row_of(town))
+
+
+def _follow_value(town, before):
+	"""The contract value was the sum of its parts, so it stays the sum. Another value, typed by a person, is left alone"""
+	value = flt(masters.row_of(town).contract_value)
+	if value and abs(value - before) <= 1:
+		masters.set_town(town, contract_value=engine.r2(value + _parts(town) - before))
+
+
+def _recalculate(town, item, said):
+	"""The open bill of the town, after a change of a BOQ item. Its history tells what changed"""
+	name = B.open_bill(town)
+	if not name:
+		return
+	bill = frappe.get_doc("RA Bill", name)
+	inside = any(x.boq_item == item for x in [*bill.items, *bill.holds])
+	B.add_revision(bill, "Before a change")
+	B.rebuild(bill)
+	B.add_revision(bill, "BOQ change")
+	if inside or any(x.boq_item == item for x in bill.items):
+		B.log(bill, _("BOQ item {0} changed").format(item), ", ".join(said))
+	guard.save(bill)
+
+
+def _edit_item(data):
+	"""Only the fields that are sent change. Amounts are never taken from the page"""
+	town = frappe.db.get_value("RA BOQ Item", data["name"], "town") if isinstance(data["name"], str) else None
+	if not town:
+		frappe.throw(_("BOQ item not found"), frappe.DoesNotExistError)
+	project = _project_of(need_town(town))
+	B.lock_project(project)
+	doc, before, said = frappe.get_doc("RA BOQ Item", data["name"]), _parts(town), []
+	for f, limit in (("boq_no", 140), ("item_name", 200), ("description", 2000), ("uom", 140)):
+		if f in data:
+			doc.set(f, _str(data[f], limit) or {"boq_no": "–", "uom": "Nos"}.get(f, ""))
+	title = _str(data.get("section"))
+	if title and title != doc.section:
+		doc.section, doc.section_code = title, boq.section_code(boq.sections_of(town), title)
+	template = _str(data.get("milestone_template"))
+	if template and template != doc.milestone_template:
+		if not frappe.db.exists("RA Milestone Template", template):
+			frappe.throw(_("Unknown payment stages: {0}").format(template))
+		doc.milestone_template = template
+	orders = [frappe.get_doc("RA Variation Order", n) for n in sorted({x.parent for x in frappe.get_all("RA Variation Item", filters={"boq_item": doc.name}, fields=["parent"], limit_page_length=0)})]
+	old_qty, old_rate = flt(doc.original_qty), flt(doc.rate)
+	if "original_qty" in data and abs(_num(data["original_qty"], "Quantity") - old_qty) > 1e-9:
+		qty = _num(data["original_qty"], "Quantity")
+		if doc.is_non_boq or doc.base_item:
+			frappe.throw(_("{0} comes from a variation order. Its quantity is changed there").format(doc.name))
+		if frappe.db.exists("RA BOQ Item", {"base_item": doc.name}):
+			frappe.throw(_("{0} has a second rate for the quantity beyond 10%. Its BOQ quantity cannot change. Use a variation order").format(doc.name))
+		if qty <= 0:
+			frappe.throw(_("Enter a quantity above zero"))
+		less = sum(flt(x.qty_change) for o in orders if o.status == "Approved" for x in o.items if x.boq_item == doc.name)
+		if engine.r4(qty + less) < 0:
+			frappe.throw(_("Approved orders take out {0} {1}. The BOQ quantity cannot be below that").format(f"{-less:g}", doc.uom))
+		doc.original_qty = qty
+		said.append(_("quantity {0} to {1}").format(f"{old_qty:.12g}", f"{qty:.12g}"))
+	if "rate" in data and abs(_num(data["rate"], "Rate") - old_rate) > 1e-9:
+		doc.rate = _num(data["rate"], "Rate")
+		said.append(_("rate {0} to {1}").format(f"{old_rate:.12g}", f"{flt(doc.rate):.12g}"))
+	_save_family(doc)
+	if said:
+		if flt(doc.rate) != old_rate:
+			for o in orders:
+				for x in o.items:
+					if x.boq_item == doc.name:
+						x.amount = engine.r2(flt(x.qty_change) * flt(doc.rate))
+				guard.save(o)
+		_follow_value(town, before)
+		_recalculate(town, doc.name, said)
+	return _done(project, item=doc.name)
 
 
 @frappe.whitelist(methods=["POST"])
@@ -287,6 +360,7 @@ def save_provisional_sum(data: dict | str):
 		need_admin(_("Only an RA admin can add a provisional sum"))
 	town = need_town(frappe.db.get_value("RA Provisional Sum", name, "town") if name else data.get("town"))
 	B.lock_town(town)
+	before = _parts(town)
 	values = {"description": _str(data.get("description"), 500), "provision": engine.r2(_num(data.get("provision"), "Provision amount"))}
 	if not values["description"]:
 		frappe.throw(_("Enter the description"))
@@ -304,6 +378,7 @@ def save_provisional_sum(data: dict | str):
 		if frappe.db.exists("RA Provisional Sum", {"town": town, "serial_no": no}):
 			frappe.throw(_("Provisional sum number {0} is already there").format(no))
 		doc = guard.insert(frappe.get_doc({"doctype": "RA Provisional Sum", "town": town, "serial_no": no, **values}))
+	_follow_value(town, before)
 	return _done(_project_of(town), item=doc.name)
 
 
@@ -342,8 +417,9 @@ def set_item_stages(item: str, template: str):
 def set_item_royalty(item: str, royalty: float | str):
 	need("bill")
 	doc = _item(item)
-	doc.royalty_rate = _num(royalty, "Royalty")
+	was, doc.royalty_rate = flt(doc.royalty_rate), _num(royalty, "Royalty")
 	guard.save(doc)
+	_recalculate(doc.town, doc.name, [_("royalty {0} to {1}").format(f"{was:g}", f"{flt(doc.royalty_rate):g}")])
 	return _done(_project_of(doc.town))
 
 

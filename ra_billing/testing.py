@@ -480,6 +480,7 @@ def part_e(X):
 		limit(USERS["site"])
 	part_lists()
 	part_add()
+	part_edit()
 	part_book()
 	part_vo()
 	part_opening()
@@ -737,6 +738,90 @@ def part_add():
 	same("E10", "Billing engineer can still edit it", 12.0, flt(frappe.db.get_value("RA BOQ Item", new, "rate")))
 	frappe.db.rollback(save_point="ra_add")
 	same("E10", "Nothing of this check is left", 0, frappe.db.count("RA BOQ Item", {"name": "ZZB-012"}))
+
+
+def check_edit(lists=0):
+	"""Changes of the BOQ after the upload. Everything is undone, so nothing is saved."""
+	frappe.flags.ra_test_lists = lists
+	RESULT.clear()
+	part_edit()
+	return {"passed": sum(r["ok"] for r in RESULT), "failed": [r["what"] for r in RESULT if not r["ok"]]}
+
+
+def part_edit():
+	site, sp = "ZZ - EDIT", "ra_edit"
+	frappe.db.savepoint(sp)
+	try:
+		town = in_lists(site, "Test Edit")["Test Edit"]
+		get = lambda n, f="rate", d="RA BOQ Item": flt(frappe.db.get_value(d, f"ZZE-{n}", f))
+		value = lambda: flt(masters.row_of(town).contract_value)
+		edit = lambda n, **k: api.save_boq_item({"name": f"ZZE-{n}", **k})
+		total = engine.r2(1500 + sum(flt(x["qty"]) * flt(x["rate"]) for s in boq_sections() for x in s["items"]))
+		with as_user("bill"):
+			api.import_project({"project": site, "towns": [{"name": town, "town_code": "ZZE", "om_value": 1000, "asset_value": 500, "contract_value": total, "sections": boq_sections()}]})
+			start = value()
+			edit("002", item_name="Excavation, new text", description="Long text", boq_no="2.a", uom="cum", original_qty=900, rate=140)
+		doc = frappe.get_doc("RA BOQ Item", "ZZE-002")
+		same("L1", "Number, text, unit, quantity and rate can be changed", ["2.a", "Excavation, new text", "Long text", "cum", 900.0, 140.0], [doc.boq_no, doc.item_name, doc.description, doc.uom, flt(doc.original_qty), flt(doc.rate)])
+		# 1000 x 135 becomes 900 x 140
+		same("L1", "The contract value follows", engine.r2(start - 135000 + 126000), value())
+		with as_user("bill"):
+			edit("003", item_name="Only the text")
+		same("L1", "What is not sent stays", [545.0, 100.0, "Full"], [get("003"), get("003", "original_qty"), frappe.db.get_value("RA BOQ Item", "ZZE-003", "milestone_template")])
+		for what, call, says in (("rate zero", lambda: edit("003", rate=0), "above zero"), ("quantity zero", lambda: edit("003", original_qty=0), "above zero"), ("rate that is a word", lambda: edit("003", rate="abc"), "not a number"),
+			("no description", lambda: edit("003", item_name=""), "description"), ("an item that is not there", lambda: edit("999", rate=5), "not found")):
+			refused("L2", f"BOQ change: {what}", "bill", call, says)
+		refused("L2", "BOQ change by a site engineer", "site", lambda: edit("003", rate=5), "role")
+		with as_user("bill"):
+			api.save_provisional_sum({"name": "ZZE-PS-12", "description": "Payments", "provision": 120000})
+		same("L3", "Provisional sum, and the contract value with it", [120000.0, engine.r2(start - 9000 + 20000)], [get("PS-12", "provision", "RA Provisional Sum"), value()])
+
+		with as_user("bill"):
+			first = api.save_variation({"ra_project": site, "title": "One", "add": [{"boq_item": "ZZE-006", "qty_change": -4}, {"boq_item": "ZZE-005", "qty_change": 100, "rate_beyond": 365}]})["vo"]
+		with as_user("piu"):
+			api.approve_variation(first)
+		with as_user("bill"):
+			draft = api.save_variation({"ra_project": site, "title": "Two", "add": [{"boq_item": "ZZE-006", "qty_change": 2}]})["vo"]
+			edit("006", rate=9000)
+		amount = lambda vo: next(flt(x.amount) for x in frappe.get_doc("RA Variation Order", vo).items if x.boq_item == "ZZE-006")
+		same("L4", "A new rate goes into the approved and the draft order", [-36000.0, 18000.0, "Approved", "Draft"], [amount(first), amount(draft), *(frappe.db.get_value("RA Variation Order", v, "status") for v in (first, draft))])
+		refused("L4", "BOQ quantity below what an approved order takes out", "bill", lambda: edit("006", original_qty=3), "take out 4")
+		refused("L4", "BOQ quantity of an item with a second rate", "bill", lambda: edit("005", original_qty=400), "second rate")
+		refused("L4", "Quantity of an item that an order made", "bill", lambda: edit("012", original_qty=400), "comes from a variation")
+
+		with as_user("bill"):
+			api.save_measurement({"town": town, "boq_item": "ZZE-003", "stage_idx": 0, "qty": 30, "measurement_date": "2026-12-02", "zone": "1"}, 1)
+			bill = api.create_bill(town, "2026-12-01", "2026-12-15")["bill"]
+			edit("003", rate=600, original_qty=20)
+		doc = frappe.get_doc("RA Bill", bill)
+		same("L5", "A draft bill follows: 20 of 30 at the new rate, 10 on hold", [[("ZZE-003", 0, 20.0, 12000.0, "Measurement")], 10.0, 12000.0], [bill_lines(bill), flt(doc.holds[0].hold_after), flt(doc.works_amount)])
+		same("L5", "Its history tells what changed", True, any("rate 545 to 600" in (x.note or "") and "quantity 100 to 20" in x.note for x in doc.log))
+		refused("L5", "Payment stages after the first measurement", "bill", lambda: edit("003", milestone_template="Pipe"), "already used")
+		refused("L5", "In Desk: rate of an item that is in use", "Administrator", lambda: _desk_rate("ZZE-003", 1), "RA Billing page")
+		with as_user("bill"):
+			api.set_item_royalty("ZZE-003", 100)
+		same("L5", "Royalty in a draft bill", 10000.0, flt(frappe.db.get_value("RA Bill", bill, "works_amount")))
+		with as_user("bill"):
+			api.set_bill(bill, "final", "T-1")
+		for f, v in (("rate", 610), ("original_qty", 90), ("uom", "m")):
+			refused("L6", f"Paid bill: {f}", "bill", lambda f=f, v=v: edit("003", **{f: v}), "paid bill")
+		refused("L6", "Paid bill: royalty", "bill", lambda: api.set_item_royalty("ZZE-003", 5), "paid bill")
+		with as_user("bill"):
+			edit("003", item_name="Spelling corrected", rate=600, original_qty=20)
+		same("L6", "The text can still be corrected, the paid bill keeps its amount", ["Spelling corrected", 10000.0], [frappe.db.get_value("RA BOQ Item", "ZZE-003", "item_name"), flt(frappe.db.get_value("RA Bill", bill, "works_amount"))])
+		with as_user("bill"):
+			api.save_town({"name": town, "contract_value": 5000000, "om_value": 1000, "asset_value": 500})
+			edit("002", rate=150)
+		same("L7", "A contract value that a person typed is left alone", 5000000.0, value())
+	finally:
+		frappe.db.rollback(save_point=sp)
+	same("L8", "Nothing of this check is left", [0, 0], [frappe.db.count(masters.PROJECT, {"name": site}), frappe.db.count("RA Contract Town", {"short_code": "ZZE"})])
+
+
+def _desk_rate(name, rate):
+	doc = frappe.get_doc("RA BOQ Item", name)
+	doc.rate = rate
+	doc.save()
 
 
 def check_vo():
